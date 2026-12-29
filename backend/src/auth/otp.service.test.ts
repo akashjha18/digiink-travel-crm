@@ -39,7 +39,7 @@ describe("OTP service", () => {
     expect(savedData.userId).toBe("u-1");
     expect(savedData.codeHash).toBe(crypto.createHash("sha256").update(sentCode).digest("hex"));
     expect(savedData.codeHash).not.toBe(sentCode);
-    expect(savedData.expiresAt.getTime()).toBeGreaterThan(Date.now());
+    expect(new Date(savedData.expiresAt).getTime()).toBeGreaterThan(Date.now());
   });
 
   it("returns false when OTP is missing/expired and consumes valid OTP", async () => {
